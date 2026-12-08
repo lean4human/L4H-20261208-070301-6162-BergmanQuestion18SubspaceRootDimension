@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-070301-6162-BergmanQuestion18SubspaceRootDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a finite-dimensional nilpotent commutative associative algebra over an algebraically closed field $F$. The algebra may lack a multiplicative identity. Take an $F$-linear subspace $U\\subseteq R$ and integers $1\\le m\\le n$. Suppose that for every $u\\in U\\setminus\\{0\\}$ there is an element $r\\in R$ satisfying both conditions\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\nMust $\\dim_F R\\ge n\\,\\dim_F U$ hold?",
+          "title": "Bergman’s Question 18 on the dimension bound for subspaces with roots",
+          "value": "The cases $m=1$ and $m=n$ recover Bergman’s Questions 16 and 17, bringing nonvanishing powers and subspaces of powers under a common dimension bound."
+        },
+        "zh": {
+          "statement": "设 $R$ 是代数闭域 $F$ 上的有限维幂零交换结合代数，允许 $R$ 无乘法单位元。取 $F$-线性子空间 $U\\subseteq R$ 和整数 $1\\le m\\le n$。假设对每个 $u\\in U\\setminus\\{0\\}$，都存在一个 $r\\in R$ 同时满足\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\n是否必有 $\\dim_F R\\ge n\\,\\dim_F U$？",
+          "title": "Bergman 问题 18：逐元素存在指定幂根的子空间维数界",
+          "value": "取 $m=1$ 和 $m=n$ 分别得到 Bergman 的问题 16 和 17，将非零幂条件和幂像包含子空间的条件联系到同一个维数界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §4, p. 7, Question 18, with Convention 2 on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Bergman posed Question 18 and gave an affirmative answer for the algebra of polynomials with zero constant term modulo $x^{N+1}$.",
+        "revision": "f1a4550991222e7acda6660ea34ac0b94f2f1757",
+        "sha256": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2"
+      },
+      "state": "preparing",
+      "target_digest": "9b2d594c7211c780e5e946b0cff562a693362f40115d497640f62c190df3c966"
+    }
+  }
 }
