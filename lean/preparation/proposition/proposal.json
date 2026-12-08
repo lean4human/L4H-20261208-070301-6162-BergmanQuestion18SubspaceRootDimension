@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a finite-dimensional nilpotent commutative associative algebra over an algebraically closed field $F$. The algebra may lack a multiplicative identity.",
+      "id": "field-and-algebra",
+      "lean_fragment": "∀ (F R : Type*) [Field F] [IsAlgClosed F]\n    [NonUnitalCommRing R] [Module F R] [SMulCommClass F R R] [IsScalarTower F R R]\n    [FiniteDimensional F R]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means that some integer $d\\ge 1$ satisfies $a_1\\cdots a_d=0$ for all $a_1,\\ldots,a_d\\in R$.",
+      "id": "common-nilpotence",
+      "lean_fragment": "(∃ k : ℕ, BergmanQuestion18.algebraPower (F := F) (R := R) k = ⊥)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take an $F$-linear subspace $U\\subseteq R$ and integers $1\\le m\\le n$.",
+      "id": "subspace-and-exponents",
+      "lean_fragment": "∀ (U : Submodule F R) (m n : ℕ), 1 ≤ m → m ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r^m=u,\\qquad r^n\\ne 0.",
+      "id": "root-and-nonvanishing",
+      "lean_fragment": "(∀ u ∈ U, u ≠ 0 → ∃ r : R,\n        BergmanQuestion18.powSucc r (m - 1) = u ∧\n        BergmanQuestion18.powSucc r (n - 1) ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\dim_F R\\ge n\\,\\dim_F U$ hold?",
+      "id": "dimension-inequality",
+      "lean_fragment": "n * Module.finrank F U ≤ Module.finrank F R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f1a4550991222e7acda6660ea34ac0b94f2f1757",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the affirmative dimension bound in Question 18 for finite-dimensional nilpotent commutative algebras over algebraically closed fields. It uses positive powers and the common mixed-product nilpotence condition for nonunital algebras.",
+      "credit": "George M. Bergman posed Question 18 in arXiv:1206.0326v1 (2012) and retained it in v2 (2013), §4, p. 7. His article appeared in Contemporary Mathematics 609 (2014), pp. 1–17, DOI 10.1090/conm/609/12101. The next paragraph credits him with the affirmative truncated-polynomial case.",
+      "motivation": "Bergman asks how large an F-linear subspace can be when each nonzero vector is an m-th power of an element with nonzero n-th power. The two exponent endpoints recover Questions 16 and 17.",
+      "statement": "Let $R$ be a finite-dimensional nilpotent commutative associative algebra over an algebraically closed field $F$. The algebra may lack a multiplicative identity. Take an $F$-linear subspace $U\\subseteq R$ and integers $1\\le m\\le n$. Suppose that for every $u\\in U\\setminus\\{0\\}$ there is an element $r\\in R$ satisfying both conditions\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\nMust $\\dim_F R\\ge n\\,\\dim_F U$ hold?",
+      "title": "Bergman’s Question 18 on the dimension bound for subspaces with roots"
+    },
+    "zh": {
+      "contribution": "Lean 目标记录第 18 问的肯定命题，保留代数闭域、有限维幂零交换结合代数，以及逐元素作用于同一见证的两个幂条件。正次幂和混合乘积幂零性的定义适用于无单位元代数。",
+      "credit": "George M. Bergman 在 arXiv:1206.0326v1（2012）提出第 18 问，v2（2013）第 4 节第 7 页保留原措辞。论文发表于 Contemporary Mathematics 609（2014），第 1–17 页，DOI 10.1090/conm/609/12101。原文紧接题目给出截断多项式代数的肯定结论。",
+      "motivation": "Bergman 询问，当子空间的每个非零向量都有一个 n 次幂非零的 m 次幂根时，子空间维数受到什么限制。取 m = 1 和 m = n 分别得到第 16 问和第 17 问。",
+      "statement": "设 $R$ 是代数闭域 $F$ 上的有限维幂零交换结合代数，允许 $R$ 无乘法单位元。取 $F$-线性子空间 $U\\subseteq R$ 和整数 $1\\le m\\le n$。假设对每个 $u\\in U\\setminus\\{0\\}$，都存在一个 $r\\in R$ 同时满足\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\n是否必有 $\\dim_F R\\ge n\\,\\dim_F U$？",
+      "title": "Bergman 问题 18：逐元素存在指定幂根的子空间维数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-070301-6162-BergmanQuestion18SubspaceRootDimension",
+  "review_scope": {
+    "boundary_cases": "m = 1 forces r = u. m = n makes nonvanishing automatic for nonzero u, and zero has root zero in the corresponding Question 17 formulation. U = 0 is allowed. The recursion needs no zeroth power.",
+    "correspondence": {
+      "conclusion": "The dimension of the algebra is at least n times the dimension of the subspace.",
+      "correspondence": "Induction on k identifies powSucc with the product of k + 1 copies and algebraPower with the span of all mixed products of k + 1 factors. For algebraPower the induction step uses bilinearity. Positivity gives the advertised exponents after subtraction by one.",
+      "definitions": "The algebra is associative and may be nonunital. Every dimension is over F. Recursion realizes products of positive length and spans of mixed products of positive length.",
+      "hypotheses": "Fix an algebraically closed field, a finite-dimensional nilpotent commutative associative algebra over it, an F-linear subspace and integers 1 ≤ m ≤ n. Each nonzero subspace element is r^m for a witness r in the algebra with r^n nonzero.",
+      "reviewer": "site-review-aKqyub3-2Dw64S__1gnR5ENT334EuxUrZM01sP3pgTI",
+      "scope": "This is §4 Question 18 for all positive m ≤ n and all characteristics. The commutative and algebraically closed setting is part of the original question. Question 19 asks about changed hypotheses.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, printed page 7, Question 18. See §1 and Conventions 2, page 2."
+    },
+    "dependencies": "The frozen target imports Mathlib. Lean 4.35.0 independently compiled the frozen bytes with the repository’s pinned Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The fixed-source literature and TrureTuring certificates checked support the partial-result and neighboring-question attributions.",
+    "domains": "F and R range over Lean types with the indicated algebraic structures and F-dimension condition. U is any F-linear subspace of R and the natural-number encoding covers every allowed integer pair.",
+    "nonvacuity": "For any 1 ≤ m ≤ n, the ideal of positive-degree elements modulo x^(n+1) over F has dimension n. Every nonzero element of F x^m has a root b x with nonzero n-th power by algebraic closedness, so equality is attained.",
+    "preparer": "site-publication-f1a4550991222e7acda6660ea34ac0b94f2f1757",
+    "reviewer": "site-review-aKqyub3-2Dw64S__1gnR5ENT334EuxUrZM01sP3pgTI",
+    "source_sha256": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2",
+    "target_digest": "9b2d594c7211c780e5e946b0cff562a693362f40115d497640f62c190df3c966"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §4, p. 7, Question 18, with Convention 2 on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Bergman posed Question 18 and gave an affirmative answer for the algebra of polynomials with zero constant term modulo $x^{N+1}$.",
+    "revision": "f1a4550991222e7acda6660ea34ac0b94f2f1757",
+    "sha256": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2"
+  },
+  "source_digest": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2",
+  "sources": {
+    "README.md": {
+      "sha256": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- `powSucc x k` is the product of `k + 1` copies of `x`. -/\ndef BergmanQuestion18.powSucc {A : Type*} [Mul A] (x : A) : ℕ → A\n  | 0 => x\n  | k + 1 => BergmanQuestion18.powSucc x k * x\n\n/-- The subspace spanned by all products of `k + 1` elements of `R`. -/\ndef BergmanQuestion18.algebraPower {F R : Type*} [Field F] [NonUnitalCommRing R]\n    [Module F R] [SMulCommClass F R R] [IsScalarTower F R R] : ℕ → Submodule F R\n  | 0 => ⊤\n  | k + 1 => Submodule.map₂ (LinearMap.mul F R) (BergmanQuestion18.algebraPower k) ⊤\n\n/-- Bergman's Question 18 in *Thoughts on Eggert's Conjecture*, §4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F R : Type*) [Field F] [IsAlgClosed F]\n    [NonUnitalCommRing R] [Module F R] [SMulCommClass F R R] [IsScalarTower F R R]\n    [FiniteDimensional F R],\n    (∃ k : ℕ, BergmanQuestion18.algebraPower (F := F) (R := R) k = ⊥) →\n    ∀ (U : Submodule F R) (m n : ℕ), 1 ≤ m → m ≤ n →\n      (∀ u ∈ U, u ≠ 0 → ∃ r : R,\n        BergmanQuestion18.powSucc r (m - 1) = u ∧\n        BergmanQuestion18.powSucc r (n - 1) ≠ 0) →\n      n * Module.finrank F U ≤ Module.finrank F R\n",
+    "state": "preparing",
+    "target_digest": "9b2d594c7211c780e5e946b0cff562a693362f40115d497640f62c190df3c966"
+  },
+  "target_id": "proposition"
+}
