@@ -24,6 +24,30 @@
           "value": "取 $m=1$ 和 $m=n$ 分别得到 Bergman 的问题 16 和 17，将非零幂条件和幂像包含子空间的条件联系到同一个维数界。"
         }
       },
+      "review": {
+        "boundary_cases": "m = 1 forces r = u. m = n makes nonvanishing automatic for nonzero u, and zero has root zero in the corresponding Question 17 formulation. U = 0 is allowed. The recursion needs no zeroth power.",
+        "correspondence": {
+          "conclusion": "The dimension of the algebra is at least n times the dimension of the subspace.",
+          "correspondence": "Induction on k identifies powSucc with the product of k + 1 copies and algebraPower with the span of all mixed products of k + 1 factors. For algebraPower the induction step uses bilinearity. Positivity gives the advertised exponents after subtraction by one.",
+          "definitions": "The algebra is associative and may be nonunital. Every dimension is over F. Recursion realizes products of positive length and spans of mixed products of positive length.",
+          "hypotheses": "Fix an algebraically closed field, a finite-dimensional nilpotent commutative associative algebra over it, an F-linear subspace and integers 1 ≤ m ≤ n. Each nonzero subspace element is r^m for a witness r in the algebra with r^n nonzero.",
+          "reviewer": "site-review-aKqyub3-2Dw64S__1gnR5ENT334EuxUrZM01sP3pgTI",
+          "scope": "This is §4 Question 18 for all positive m ≤ n and all characteristics. The commutative and algebraically closed setting is part of the original question. Question 19 asks about changed hypotheses.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, printed page 7, Question 18. See §1 and Conventions 2, page 2."
+        },
+        "dependencies": "The frozen target imports Mathlib. Lean 4.35.0 independently compiled the frozen bytes with the repository’s pinned Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The fixed-source literature and TrureTuring certificates checked support the partial-result and neighboring-question attributions.",
+        "domains": "F and R range over Lean types with the indicated algebraic structures and F-dimension condition. U is any F-linear subspace of R and the natural-number encoding covers every allowed integer pair.",
+        "evidence": {
+          "audit_sha256": "b689bf35c95f84277385d4897b1e7822e08999b681ac19bd59ed97164a4b5dd2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa6270515f53c9add1c1c41cd20c75df8bf28fdedaeab88bdca5ced8e2de91a0"
+        },
+        "nonvacuity": "For any 1 ≤ m ≤ n, the ideal of positive-degree elements modulo x^(n+1) over F has dimension n. Every nonzero element of F x^m has a root b x with nonzero n-th power by algebraic closedness, so equality is attained.",
+        "preparer": "site-publication-f1a4550991222e7acda6660ea34ac0b94f2f1757",
+        "reviewer": "site-review-aKqyub3-2Dw64S__1gnR5ENT334EuxUrZM01sP3pgTI",
+        "source_sha256": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2",
+        "target_digest": "9b2d594c7211c780e5e946b0cff562a693362f40115d497640f62c190df3c966"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "f1a4550991222e7acda6660ea34ac0b94f2f1757",
         "sha256": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b2d594c7211c780e5e946b0cff562a693362f40115d497640f62c190df3c966"
     }
   }
