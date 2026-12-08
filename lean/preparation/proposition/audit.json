@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every characteristic is allowed. Zero algebras and nonunital algebras are admitted.",
+      "clause": "field-and-algebra",
+      "conclusion": "Both dimensions in the bound are taken over F.",
+      "definitions": "NonUnitalCommRing supplies additive inverses, associative commutative multiplication and distributivity. SMulCommClass and IsScalarTower make each right and left factor F-linear.",
+      "dependencies": "Bergman’s Conventions 2 on p. 2 and the opening of Question 18 on p. 7, with the corresponding Mathlib algebraic classes.",
+      "hypotheses": "F is algebraically closed and R is finite-dimensional over the same F. The next antecedent imposes algebra nilpotence.",
+      "nonvacuity": "The ideal of positive-degree elements in F[x]/(x^(N+1)) supplies nonzero permitted algebras for N ≥ 1.",
+      "quantifiers": "The outer universal binders range over F and R and the specified field, ring and scalar structures.",
+      "scope_and_credit": "George M. Bergman authored Question 18. Algebraic closedness is retained from the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index k = 0 tests product length one, which holds for the zero algebra.",
+      "clause": "common-nilpotence",
+      "conclusion": "The dimension inequality is asserted for every R satisfying this antecedent.",
+      "definitions": "algebraPower starts at the whole space and successively takes the span of mixed products with one more whole-space factor using the bilinear multiplication map.",
+      "dependencies": "Bergman §1 and Conventions 2 define nilpotence using mixed product spans. Mathlib Submodule.map₂ and LinearMap.mul implement the span recursion.",
+      "hypotheses": "A zero product span is equivalent to each generator being zero. This gives a common length for all products.",
+      "nonvacuity": "Products of n + 1 elements of the positive-degree ideal modulo x^(n+1) vanish.",
+      "quantifiers": "One positive product length d = k + 1 works for all choices of d factors.",
+      "scope_and_credit": "The meaning of nilpotence agrees with Bergman’s convention for the algebra in Question 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 1 specializes to Question 16. m = n specializes to Question 17, with zero having root zero.",
+      "clause": "subspace-and-exponents",
+      "conclusion": "The multiplier in the conclusion is n, the same larger exponent.",
+      "definitions": "Submodule F R is a linear subspace with the induced F-vector-space structure.",
+      "dependencies": "Question 18 explicitly links the two endpoint cases to Questions 16 and 17.",
+      "hypotheses": "The two natural-number inequalities express exactly the allowed positive integer exponents.",
+      "nonvacuity": "U can be any of the lines F x^m in the truncated-polynomial example with N ≥ n.",
+      "quantifiers": "For each allowed F and R, the implication ranges over every F-linear U and all positive integers m ≤ n.",
+      "scope_and_credit": "The frozen target addresses Bergman’s entire interval 1 ≤ m ≤ n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one powSucc returns r. When m = n, r^m = u already gives the required nonvanishing. U = 0 satisfies the hypothesis vacuously.",
+      "clause": "root-and-nonvanishing",
+      "conclusion": "This is the elementwise hypothesis of the same dimension implication.",
+      "definitions": "powSucc r k multiplies k + 1 copies of r. At a positive exponent e, choosing k = e - 1 gives e factors.",
+      "dependencies": "The root condition is explicit in Question 18. Associativity justifies the recursive positive-power convention.",
+      "hypotheses": "The root lies in R, and its n-th power must be nonzero. r may depend on u.",
+      "nonvacuity": "In the truncated-polynomial example, write u = a x^m with a ≠ 0, take b^m = a over F and choose r = b x. Then r^n is nonzero for n ≤ N.",
+      "quantifiers": "For each nonzero u in U, there exists a single r in R satisfying both conditions.",
+      "scope_and_credit": "The two tests are the ones attached to each common witness in Bergman’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For U = 0 the lower bound is zero. For m = n = 1 it is subspace dimension monotonicity.",
+      "clause": "dimension-inequality",
+      "conclusion": "Reversing the display order to write n dim_F U ≤ dim_F R gives the identical inequality. The closed Prop states the affirmative direction of the question.",
+      "definitions": "Module.finrank gives ordinary finite F-dimension for R and its subspace U.",
+      "dependencies": "The last sentence of Question 18 specifies the bound. The next paragraph treats the truncated-polynomial family.",
+      "hypotheses": "The same n in the root hypothesis multiplies the dimension of U.",
+      "nonvacuity": "Taking N = n and U = F x^m in the truncated-polynomial example attains equality.",
+      "quantifiers": "The bound is uniform for all admissible data.",
+      "scope_and_credit": "Bergman gives the affirmative truncated-polynomial case in the source. The general dimension question remains the target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa6270515f53c9add1c1c41cd20c75df8bf28fdedaeab88bdca5ced8e2de91a0",
+  "repository": "lean4human/L4H-20261208-070301-6162-BergmanQuestion18SubspaceRootDimension",
+  "reviewer_operation": "site-review-aKqyub3-2Dw64S__1gnR5ENT334EuxUrZM01sP3pgTI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The wording of Question 18 matches in both arXiv versions and in the author’s preprint. The frozen manuscript and Lean preserve the algebraically closed field, finite-dimensional associative commutative R with an optional unit, mixed-product nilpotence, linear subspace, positive ordered exponents, and both conditions on one root for each nonzero vector. The target states the inequality in the affirmative direction, with the same n multiplying the F-dimension of U. The checked author attribution is George M. Bergman and the 2012 date is supported by v1. The truncated-polynomial algebra described in the source provides a restricted affirmative result.",
+  "source_digest": "cd54eea432611489a8000b2ecea3cdbfb38e2ee49138c0cb513b7ee0cf4c68f2",
+  "target_id": "proposition"
+}
